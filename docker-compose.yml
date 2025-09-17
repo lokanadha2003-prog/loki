@@ -1,0 +1,81 @@
+services:
+  cloud_server:
+    build:
+      context: ./server
+    container_name: cloud_server
+    command: 
+      - openssl
+      - s_server
+      - -accept
+      - "4433"
+      - -cert
+      - /app/server.pem
+      - -key
+      - /app/server.key
+      - -www
+      - -tls1_3
+    networks:
+      - edge-net
+    restart: unless-stopped
+
+  edge_client_strong:
+    build:
+      context: ./client
+    container_name: edge_client_strong
+    command: >
+      sh -lc "printf 'hello from strong client\n' |
+              openssl s_client -connect cloud_server:4433
+              -CAfile /app/server.pem -cipher AES256-GCM-SHA384 -quiet"
+    depends_on:
+      - cloud_server
+    networks:
+      - edge-net
+
+  edge_client_light:
+    build:
+      context: ./client
+    container_name: edge_client_light
+    command: >
+      sh -lc "printf 'hello from light client\n' |
+              openssl s_client -connect cloud_server:4433
+              -CAfile /app/server.pem -cipher AES128-GCM-SHA256 -quiet"
+    depends_on:
+      - cloud_server
+    networks:
+      - edge-net
+
+  bench_strong:
+    build:
+      context: ./client
+    command: ["openssl", "s_time", "-connect", "cloud_server:4433",
+              "-CAfile", "/app/server.pem", "-cipher", "AES256-GCM-SHA384",
+              "-new", "-time", "10"]
+    depends_on:
+      - cloud_server
+    networks:
+      - edge-net
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 128m
+
+  bench_light:
+    build:
+      context: ./client
+    command: ["openssl", "s_time", "-connect", "cloud_server:4433",
+              "-CAfile", "/app/server.pem", "-cipher", "AES128-GCM-SHA256",
+              "-new", "-time", "10"]
+    depends_on:
+      - cloud_server
+    networks:
+      - edge-net
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 128m
+
+networks:
+  edge-net:
+    driver: bridge

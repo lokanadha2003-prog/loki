@@ -1,0 +1,12 @@
+CONTAINER ID   NAME                                CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O     PIDS
+55a4af2177ba   edge-cloud-testbed-edge_client-9    0.00%     2.211MiB / 7.654GiB   0.03%     5.13kB / 1.56kB   20.5kB / 0B   2
+9ca98cdabb10   edge-cloud-testbed-edge_client-1    0.00%     2.207MiB / 7.654GiB   0.03%     5.04kB / 1.56kB   0B / 0B       2
+45e809ebdccc   edge-cloud-testbed-edge_client-7    0.00%     2.215MiB / 7.654GiB   0.03%     4.96kB / 1.56kB   0B / 0B       2
+a8f3f8da9fa0   edge-cloud-testbed-edge_client-8    0.00%     2.215MiB / 7.654GiB   0.03%     4.88kB / 1.56kB   0B / 0B       2
+d4128607a144   edge-cloud-testbed-edge_client-6    0.00%     2.215MiB / 7.654GiB   0.03%     4.79kB / 1.56kB   0B / 0B       2
+76763f9a3136   edge-cloud-testbed-edge_client-3    0.00%     2.207MiB / 7.654GiB   0.03%     4.71kB / 1.56kB   0B / 0B       2
+198a69dfa1c6   edge-cloud-testbed-edge_client-2    0.00%     2.207MiB / 7.654GiB   0.03%     4.62kB / 1.56kB   0B / 0B       2
+0c2a3346b989   edge-cloud-testbed-edge_client-10   0.00%     2.215MiB / 7.654GiB   0.03%     4.54kB / 1.56kB   0B / 0B       2
+037e525d7728   edge-cloud-testbed-edge_client-5    0.00%     2.211MiB / 7.654GiB   0.03%     4.3kB / 1.49kB    0B / 0B       2
+57c6ec4646dd   edge-cloud-testbed-edge_client-4    0.00%     2.211MiB / 7.654GiB   0.03%     4.22kB / 1.56kB   0B / 0B       2
+9adcf0258e2a   cloud_server                        0.00%     7.617MiB / 7.654GiB   0.10%     16.7kB / 24.8kB   0B / 0B       11

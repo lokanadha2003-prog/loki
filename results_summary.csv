@@ -1,0 +1,3 @@
+cipher,avg_connections,avg_total_time,avg_conn_per_sec,avg_bytes_per_conn,avg_cpu_percent,avg_mem_usage_mib
+AES256-GCM-SHA384,6598.33,0.00,0.00,0.00,0.00,2.13
+AES128-GCM-SHA256,6579.33,0.00,0.00,0.00,0.00,2.13
